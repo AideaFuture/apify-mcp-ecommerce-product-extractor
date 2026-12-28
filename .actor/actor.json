@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-mcp-ecommerce-product-extractor",
+  "title": "MCP E-commerce Product, Price, Discount & Stock Extractor",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool that extracts structured product data (price, compare-at discount, variants, SKU/GTIN, stock, ratings, categories, images) from Shopify JSON endpoints and any store HTML via JSON-LD, OpenGraph, and Microdata—with built-in price-drop & stock-change alerts.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
