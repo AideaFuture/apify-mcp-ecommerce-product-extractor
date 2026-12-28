@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "name": "apify-mcp-ecommerce-product-extractor",
+  "title": "MCP E-commerce Product, Price, Discount & Stock Extractor",
+  "description": "Zero-browser MCP tool extracting structured product data (price, compare-at discount, variants, SKU/GTIN, availability, ratings, categories, images) from Shopify storefront JSON and arbitrary store HTML (JSON-LD, OpenGraph, Microdata) with optional price-drop and stock-change alerts.",
+  "pricing": {
+    "model": "pay-per-event",
+    "currency": "USD",
+    "events": [
+      { "name": "actor-start", "priceUsd": 0.001 },
+      { "name": "product-extracted", "priceUsd": 0.01 }
+    ]
+  },
+  "tools": [
+    {
+      "name": "extract_ecommerce_products",
+      "description": "Extract normalized e-commerce product records from Shopify /products.json feeds or product HTML pages and optionally compute price/stock change alerts against a baseline snapshot.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Public product page URLs or Shopify storefront JSON URLs."
+          },
+          "rawPages": {
+            "type": "array",
+            "items": { "type": "object" },
+            "description": "Optional offline page fixtures ({ url, format, contentType, body })."
+          },
+          "previousSnapshot": {
+            "type": "object",
+            "description": "Optional map of SKU/URL/GTIN -> { price, availability } for price-drop & stock alerts."
+          },
+          "dropAlertThresholdPercent": { "type": "number", "default": 5 },
+          "maxProducts": { "type": "integer", "default": 100 },
+          "deduplicateProducts": { "type": "boolean", "default": true },
+          "concurrency": { "type": "integer", "default": 4 },
+          "timeoutMs": { "type": "integer", "default": 10000 },
+          "maxResponseBytes": { "type": "integer", "default": 3000000 },
+          "includeMarkdownSummary": { "type": "boolean", "default": true }
+        }
+      }
+    }
+  ]
+}
