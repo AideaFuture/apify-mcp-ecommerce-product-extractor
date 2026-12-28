@@ -1,0 +1,33 @@
+{
+  "name": "apify-mcp-ecommerce-product-extractor",
+  "version": "1.0.0",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool that extracts structured e-commerce product data (Shopify storefront JSON, JSON-LD, OpenGraph, Microdata, variants, SKU/GTIN, price, discount, availability, ratings) plus optional price-drop and stock-change alerts.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AideaFuture",
+  "main": "src/main.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "local": "node src/main.mjs --local",
+    "test": "node --test test/ecommerce-product-extractor.test.mjs",
+    "check": "node --check src/ssrf-guard.mjs && node --check src/parser.mjs && node --check src/diff.mjs && node --check src/pipeline.mjs && node --check src/main.mjs && node --check test/ecommerce-product-extractor.test.mjs"
+  },
+  "keywords": [
+    "apify",
+    "mcp",
+    "ecommerce",
+    "shopify",
+    "product-scraper",
+    "price-monitoring",
+    "json-ld",
+    "opengraph",
+    "microdata",
+    "stock-tracker",
+    "discount-tracker",
+    "zero-dependency",
+    "ai-agent"
+  ]
+}
