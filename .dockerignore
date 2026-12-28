@@ -1,0 +1,12 @@
+node_modules
+.git
+.github
+test
+*.md
+!README.md
+.env
+.env.*
+apify_storage
+storage
+*.log
+.DS_Store
