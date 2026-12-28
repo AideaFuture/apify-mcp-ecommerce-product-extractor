@@ -1,0 +1,62 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "title": { "type": "string", "description": "Extracted product title." },
+    "brand": { "type": "string", "description": "Brand or Shopify vendor name." },
+    "sku": { "type": "string", "description": "Primary SKU identifier." },
+    "gtin": { "type": "string", "description": "GTIN / EAN / UPC / barcode when present." },
+    "price": { "type": "number", "description": "Current selling price (numeric)." },
+    "compareAtPrice": { "type": "number", "description": "Original / compare-at price when discounted." },
+    "discountPercent": { "type": "number", "description": "Discount percentage calculated from compareAtPrice and price." },
+    "currency": { "type": "string", "description": "ISO 4217 currency code (e.g. USD, EUR, GBP, JPY, CNY)." },
+    "availability": { "type": "string", "description": "Normalized stock state: in_stock, out_of_stock, preorder, or unknown." },
+    "variants": { "type": "array", "description": "Structured product variants (title, sku, gtin, price, compareAtPrice, availability, options)." },
+    "ratingValue": { "type": "number", "description": "Aggregate customer rating score." },
+    "reviewCount": { "type": "integer", "description": "Total review/rating count." },
+    "categories": { "type": "array", "description": "Breadcrumbs, product type, or tags." },
+    "images": { "type": "array", "description": "Absolute product image URLs." },
+    "canonicalUrl": { "type": "string", "description": "Canonical product URL." },
+    "extractionSources": { "type": "array", "description": "Parsers contributing data (shopify-json, json-ld, opengraph, microdata, price-fallback)." },
+    "contentHash": { "type": "string", "description": "SHA-256 fingerprint of core normalized product fields." },
+    "diff": { "type": "object", "description": "Optional price & stock delta versus previousSnapshot." },
+    "tokenOptimizedMarkdown": { "type": "string", "description": "Compact single-line Markdown summary for LLM/MCP context windows." }
+  },
+  "views": {
+    "overview": {
+      "title": "Extracted Products & Price Alerts",
+      "transformation": {
+        "fields": [
+          "title",
+          "brand",
+          "sku",
+          "price",
+          "compareAtPrice",
+          "discountPercent",
+          "currency",
+          "availability",
+          "ratingValue",
+          "reviewCount",
+          "canonicalUrl",
+          "extractionSources"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": { "label": "Title", "format": "text" },
+          "brand": { "label": "Brand", "format": "text" },
+          "sku": { "label": "SKU", "format": "text" },
+          "price": { "label": "Price", "format": "number" },
+          "compareAtPrice": { "label": "Compare At", "format": "number" },
+          "discountPercent": { "label": "Discount %", "format": "number" },
+          "currency": { "label": "Currency", "format": "text" },
+          "availability": { "label": "Stock", "format": "text" },
+          "ratingValue": { "label": "Rating", "format": "number" },
+          "reviewCount": { "label": "Reviews", "format": "number" },
+          "canonicalUrl": { "label": "URL", "format": "link" },
+          "extractionSources": { "label": "Sources", "format": "array" }
+        }
+      }
+    }
+  }
+}
