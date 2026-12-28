@@ -1,0 +1,18 @@
+[
+  {
+    "actor-start": {
+      "eventTitle": "Actor run start",
+      "eventDescription": "Flat base fee to initialize the zero-browser runtime.",
+      "eventPriceUsd": 0.001,
+      "isPrimaryEvent": false
+    }
+  },
+  {
+    "product-extracted": {
+      "eventTitle": "Valid e-commerce product extracted",
+      "eventDescription": "Charged once per valid product record (title plus price, SKU, GTIN, variants, or availability signal) emitted to the dataset. SSRF-blocked, HTTP/timeout errors, and non-product pages are never charged.",
+      "eventPriceUsd": 0.01,
+      "isPrimaryEvent": true
+    }
+  }
+]
